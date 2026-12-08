@@ -22,7 +22,7 @@ while (true)
     }
 
     double answer = calc.Calculate(input);
-    string result = $'{input} = { answer}';
+    string result = $"{input} = {answer}";
 
     history.Add(result);
 
