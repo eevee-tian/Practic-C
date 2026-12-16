@@ -7,9 +7,14 @@ namespace AvaloniaCalculator;
 public partial class MainWindow : Window
 {
     private Calculator _calc = new Calculator();
+    private HistoryStorage _storage = new HistoryStorage();
     public MainWindow()
     {
         InitializeComponent();
+        foreach (string item in _storage.LoadHistory())
+        {
+            HistoryList.Items.Add(item);
+        }
     }
     private void OnCalculateClick(object? sender, RoutedEventArgs e)
     {
@@ -20,7 +25,9 @@ public partial class MainWindow : Window
             string result = $"{input} = {answer}";
             ResultText.Text = result;
             HistoryList.Items.Add(result);
-        } catch (Exception ex) {
+            _storage.SaveRecord(result);
+        } 
+        catch (Exception ex) {
             ResultText.Text = $"Ошибка: {ex.Message}";
         }
         
